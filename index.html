@@ -3,109 +3,571 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>機器視覺檢測教學與實務應用 | PCB 缺孔檢測專題</title>
+    <title>機器視覺檢測與深度學習專題展示 | 學習筆記與實務應用</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; background-color: #0f172a; color: #f8fafc; }
-        .hero-bg { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
-        .card { background-color: #1e293b; border: 1px solid #334155; transition: transform 0.3s ease; }
-        .card:hover { transform: translateY(-5px); border-color: #3b82f6; }
+        body { 
+            font-family: 'Inter', 'Noto Sans TC', sans-serif; 
+            background-color: #0b1329; 
+            color: #f1f5f9; 
+        }
+        .hero-bg { 
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0b1329 100%); 
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .tech-border-glow:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+        .feature-chip {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-width: 1px;
+        }
+        /* 隱藏捲軸但保留滾動功能 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-blue-500 selection:text-white">
 
-    <nav class="fixed w-full z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-700">
+    <nav class="fixed w-full z-50 bg-[#0b1329]/80 backdrop-blur-md border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <div class="flex-shrink-0 font-bold text-xl text-blue-400">
-                    MachineVision<span class="text-white">.Edu</span>
+                <div class="flex-shrink-0 font-bold text-xl tracking-wider text-blue-400">
+                    VISION<span class="text-white">LAB.</span>
                 </div>
                 <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#intro" class="hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium">1. 視覺基礎</a>
-                        <a href="#hardware" class="hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium">2. 光學硬體</a>
-                        <a href="#processing" class="hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium">3. 影像處理</a>
-                        <a href="#project" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-bold shadow-lg shadow-blue-500/30">專題：PCB檢測</a>
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#notes" class="text-slate-300 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">1. 課堂學習筆記</a>
+                        <a href="#summary" class="text-slate-300 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">2. 期末專案摘要</a>
+                        <a href="#slides" class="text-slate-300 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">3. 專案簡報展示</a>
+                        <a href="#summary" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-bold shadow-lg shadow-blue-500/20 transition-all">專題成果</a>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
 
-    <section class="hero-bg pt-32 pb-20 px-4 text-center border-b border-slate-800">
-        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
-            從零開始的 <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">機器視覺</span> 實務指南
-        </h1>
-        <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-400 mb-10">
-            結合傳統影像處理與深度學習。從光學元件選用、形態學演算法，到最終的 YOLOv8 工業級 PCB 缺孔檢測實作。
-        </p>
-        <a href="#project" class="inline-block bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-full text-lg transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)]">
-            查看 PCB 檢測專題成果
-        </a>
-    </section>
-
-    <section id="intro" class="py-20 px-4 max-w-7xl mx-auto">
-        <h2 class="text-3xl font-bold mb-12 text-center border-l-4 border-blue-500 pl-4 inline-block">核心技術模組</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="card p-6 rounded-xl shadow-lg">
-                <div class="text-blue-400 text-2xl mb-4">🎯</div>
-                <h3 class="text-xl font-bold mb-2">圖樣匹配與量測</h3>
-                <p class="text-slate-400 text-sm">幾何圖形查找、2D 校正與精準的亞像素 (Sub-pixel) 尺寸量測技術。</p>
-            </div>
-            <div class="card p-6 rounded-xl shadow-lg">
-                <div class="text-blue-400 text-2xl mb-4">📷</div>
-                <h3 class="text-xl font-bold mb-2">光學與取像優化</h3>
-                <p class="text-slate-400 text-sm">探討景深控制、曝光增益設定，以及遠心鏡頭 (Telecentric Lens) 的抗形變應用。</p>
-            </div>
-            <div class="card p-6 rounded-xl shadow-lg">
-                <div class="text-blue-400 text-2xl mb-4">🧠</div>
-                <h3 class="text-xl font-bold mb-2">形態學與前處理</h3>
-                <p class="text-slate-400 text-sm">侵蝕、膨脹、區塊填補，以及如何利用 CLAHE 演算法克服金屬高光反射。</p>
+    <section class="hero-bg pt-36 pb-24 px-4 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <span class="px-3 py-1 text-xs font-semibold tracking-widest text-blue-400 uppercase bg-blue-900/40 border border-blue-800 rounded-full">學術與專案成果發表</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mt-6 mb-6 leading-tight">
+                機器視覺檢測與 <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400">深度學習實務應用</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-base md:text-lg text-slate-400 mb-10 leading-relaxed">
+                本網站整合了自動光學檢測 (AOI) 的核心基礎筆記，以及期末核心專題——基於機器視覺與深度學習之 PCB 缺孔(Missing Hole)瑕疵檢測系統。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#slides" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-lg transition-all shadow-lg shadow-blue-500/20">
+                    線上瀏覽專案 PPT
+                </a>
+                <a href="#notes" class="glass-card hover:bg-slate-800 text-slate-200 font-medium py-3 px-8 rounded-lg border border-slate-700 transition-all">
+                    查看課堂筆記
+                </a>
             </div>
         </div>
     </section>
 
-    <section id="project" class="py-20 bg-slate-800/50 border-y border-slate-700">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex flex-col lg:flex-row items-center gap-12">
-                <div class="lg:w-1/2">
-                    <span class="text-blue-400 font-semibold tracking-wider text-sm uppercase">Capstone Project</span>
-                    <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-6">基於機器視覺與 YOLOv8 之<br>PCB 缺孔瑕疵檢測</h2>
-                    <ul class="space-y-4 text-slate-300">
-                        <li class="flex items-start">
-                            <svg class="h-6 w-6 text-green-400 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            <span><strong>痛點解決：</strong> 克服 PCB 銅箔與防焊漆的強烈鏡面反射，解決傳統 AOI 容易誤判的問題。</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="h-6 w-6 text-green-400 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            <span><strong>影像工程：</strong> 採用遠心鏡頭確保微小孔洞正投影，並搭配高斯/中值濾波降噪與 Sobel 算子邊緣增強。</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="h-6 w-6 text-green-400 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            <span><strong>AI 落地：</strong> 利用 YOLOv8 的解耦檢測頭提升定位精準度，並針對召回率 (Recall) 進行損失函數優化，達成即時工業檢測標準。</span>
-                        </li>
+    <section id="notes" class="py-24 px-4 max-w-7xl mx-auto border-t border-slate-800">
+        <div class="mb-12 text-center">
+            <h2 class="text-3xl font-bold tracking-tight mb-4">📚 課堂學習筆記</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">點擊下方分類標籤瀏覽機器視覺的各項核心技術，並可展開查閱詳細說明。</p>
+        </div>
+
+        <div class="flex overflow-x-auto hide-scrollbar justify-start md:justify-center space-x-2 md:space-x-4 mb-10 border-b border-slate-800 pb-4">
+            <button onclick="switchNoteTab('tab-basic')" id="btn-tab-basic" class="note-tab-btn flex-shrink-0 px-6 py-2.5 font-medium text-sm rounded-lg transition-all bg-blue-600 text-white shadow-lg shadow-blue-900/30">
+                1. 基礎概論
+            </button>
+            <button onclick="switchNoteTab('tab-optics')" id="btn-tab-optics" class="note-tab-btn flex-shrink-0 px-6 py-2.5 font-medium text-sm rounded-lg transition-all bg-slate-800 text-slate-400 hover:text-white border border-transparent hover:border-slate-600">
+                2. 光學系統
+            </button>
+            <button onclick="switchNoteTab('tab-imaging')" id="btn-tab-imaging" class="note-tab-btn flex-shrink-0 px-6 py-2.5 font-medium text-sm rounded-lg transition-all bg-slate-800 text-slate-400 hover:text-white border border-transparent hover:border-slate-600">
+                3. 取像技術
+            </button>
+            <button onclick="switchNoteTab('tab-processing')" id="btn-tab-processing" class="note-tab-btn flex-shrink-0 px-6 py-2.5 font-medium text-sm rounded-lg transition-all bg-slate-800 text-slate-400 hover:text-white border border-transparent hover:border-slate-600">
+                4. 影像處理
+            </button>
+        </div>
+
+        <div id="tab-basic" class="note-tab-content block">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-blue-400 mb-2">Basic Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">光源與照明設計</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">探討如何利用適當的光源突顯待測物特徵，減少反光與陰影的干擾，是機器視覺系統最關鍵的第一步。</p>
+                    <div id="detail-1" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        光學照明設計包含了明視野 (Bright Field)、暗視野 (Dark Field)、背光照明 (Backlight) 與同軸光 (Coaxial) 等打光技術的運用。良好的打光設計能大幅提升目標物與背景的對比度，從根本上簡化後續影像處理演算法的難度與運算負擔。
+                    </div>
+                    <button onclick="toggleDetail('detail-1', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-blue-400 mb-2">Basic Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">模板匹配與關聯分析</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">機器視覺中最核心的定位技術，透過標準模板在目標影像中進行滑動比對尋找特徵。</p>
+                    <div id="detail-2" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        模板匹配 (Template Matching) 透過空間域的滑動視窗計算影像相似度。常見的關聯指標包括 SSD (誤差平方和)、SAD (絕對誤差和) 以及 NCC (正規化交叉相關)。其中，NCC 對於整體光線與亮度變化具有較佳的抵抗力，廣泛應用於工業零件的初步定位與對位查找。
+                    </div>
+                    <button onclick="toggleDetail('detail-2', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-blue-400 mb-2">Basic Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">特徵點提取與匹配</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">應對複雜變形與視角轉換的進階匹配技術，基於角點 (Corners) 與局部特徵描述子。</p>
+                    <div id="detail-3" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        當物件發生嚴重旋轉、縮放、遮擋或視角傾斜時，傳統模板匹配容易失效。此時需仰賴點特徵匹配，如 Harris 角點偵測，或進階的 SIFT、SURF、ORB 演算法。它們能在影像中找出具備高度獨特性、不受平移與旋轉影響的關鍵點 (Keypoints)，建立穩定的兩圖對應關係。
+                    </div>
+                    <button onclick="toggleDetail('detail-3', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-optics" class="note-tab-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-cyan-400 mb-2">Optics Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">鏡頭規格及選用</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">介紹焦距、光圈、視角視野 (FOV) 與工作距離 (WD) 等鏡頭核心物理參數的評估與選用原則。</p>
+                    <div id="detail-4" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        選擇鏡頭時，必須根據檢測物件的尺寸與精度需求計算所需焦距。此外，還需理解鏡頭解析度 (MTF 曲線) 與相機感測器像素尺寸 (Pixel Size) 的搭配關係，避免解析度瓶頸。
+                    </div>
+                    <button onclick="toggleDetail('detail-4', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-cyan-400 mb-2">Optics Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">遠心鏡頭原理與應用</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">解決傳統定焦鏡頭帶來的透視誤差與影像形變問題，實現無死角的高精度幾何正投影。</p>
+                    <div id="detail-5" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        遠心鏡頭 (Telecentric Lens) 的光學設計使其只接收平行光。在一定的景深內，物體的放大率保持絕對恆定，不會因物距微小改變產生「近大遠小」的透視形變，極適合高精度的尺寸量測與孔洞檢查。
+                    </div>
+                    <button onclick="toggleDetail('detail-5', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-imaging" class="note-tab-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-amber-400 mb-2">Imaging Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">相機與鏡頭的搭配</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">解說相機 Sensor 感光尺寸與鏡頭成像圈 (Image Circle) 之間的硬體匹配原則。</p>
+                    <div id="detail-6" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        鏡頭的成像圈範圍必須「大於或等於」相機感測器的對角線尺寸。若選用成像圈過小的鏡頭，影像四個角落會產生暗角 (Vignetting) 或黑框。同時需確認鏡頭接口 (如 C-mount) 的對應。
+                    </div>
+                    <button onclick="toggleDetail('detail-6', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-amber-400 mb-2">Imaging Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">取像參數的選用</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">解析相機曝光時間 (Exposure Time)、增益 (Gain) 與幀率 (FPS) 對最終取像品質的影響。</p>
+                    <div id="detail-7" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        高速移動產線上，為避免影像拖影 (Motion Blur)，必須縮短曝光時間；但這會導致進光量不足。調高硬體增益 (Gain) 雖能提亮，卻會同步放大雜訊 (Noise)，需在動態環境下取得最佳平衡。
+                    </div>
+                    <button onclick="toggleDetail('detail-7', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-amber-400 mb-2">Imaging Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">線掃描相機實務</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">專門適用於連續移動物體、圓柱體表面展開，或是極大面積的高解析度取像技術。</p>
+                    <div id="detail-8" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        線掃描相機每次只擷取單行 (1D) 像素，透過物體的連續運動，像印表機般逐行掃描並無縫拼接成一張二維大影像。實務上極依賴硬體旋轉編碼器 (Encoder) 給予精確觸發訊號以防圖像變形。
+                    </div>
+                    <button onclick="toggleDetail('detail-8', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-processing" class="note-tab-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-purple-400 mb-2">Processing Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">彩色成像品質優化</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">探討白平衡校正、色彩空間轉換，以及感測器色彩插值 (Bayer Demosaicing) 演算法。</p>
+                    <div id="detail-9" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        彩色工業相機底層多使用 Bayer 濾光陣列 (RGGB)。必須透過 Demosaicing 演算法解碼、插值還原成全彩 RGB 影像。搭配精準的白平衡與色彩校正矩陣 (CCM) 才能確保色彩真實呈現。
+                    </div>
+                    <button onclick="toggleDetail('detail-9', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-purple-400 mb-2">Processing Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">影像空間濾波</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">利用空間遮罩 (Mask) 進行卷積運算，達成平滑去噪或邊緣銳利化的效果。</p>
+                    <div id="detail-10" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        高斯濾波器 (Gaussian) 用於均勻降低環境雜訊；中值濾波器 (Median) 針對胡椒鹽雜訊有奇效且能保留邊緣；拉普拉斯或 Sobel 算子則是透過高頻強化，專門用來提取物體的輪廓邊界。
+                    </div>
+                    <button onclick="toggleDetail('detail-10', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-purple-400 mb-2">Processing Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">形態學運算 (Morphology)</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">探討基於幾何形狀的影像處理技術，包含膨脹、侵蝕、開運算與閉運算。</p>
+                    <div id="detail-11" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        形態學主要用於二值化影像的噪點去除與特徵強化。膨脹 (Dilation) 可橋接斷線並擴大物體；侵蝕 (Erosion) 則用來消除細小毛刺或分離相連物件。兩者組合成開運算 (先侵蝕後膨脹) 與閉運算 (先膨脹後侵蝕)，能有效平滑輪廓並填補物件內部的破洞。
+                    </div>
+                    <button onclick="toggleDetail('detail-11', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-purple-400 mb-2">Processing Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">特徵表示與幾何描述</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">解析如何將影像像素轉換為電腦易於分析的數值化特徵表示子。</p>
+                    <div id="detail-12" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        影像分割後，需將目標物轉換為特徵向量。常見的表示法包含鏈碼 (Chain Code) 追蹤外部邊界、區域幾何形狀特徵（圓切度、周長面積比）以及不變矩 (Invariant Moments，如 Hu Moments)。這些描述子具備平移、旋轉與縮放不變性，是後續物件辨識、分類與 AI 訓練的基石。
+                    </div>
+                    <button onclick="toggleDetail('detail-12', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-purple-400 mb-2">Processing Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">影像分割技術 (基礎)</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">將原始影像依據灰階、顏色或紋理特徵劃分為不同區域，提取感興趣的目標物 (ROI)。</p>
+                    <div id="detail-13" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        最基礎的分割技術為全局閾值法 (Global Thresholding)。透過分析影像直方圖 (Histogram)，找尋波峰與波谷間的最佳切分點，將連續灰階影像轉換為 0 與 255 的二值化黑白影像，快速分離前景與背景。
+                    </div>
+                    <button onclick="toggleDetail('detail-13', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow flex flex-col h-full">
+                    <span class="text-xs font-mono text-purple-400 mb-2">Processing Module</span>
+                    <h3 class="text-xl font-bold text-white mb-2">影像分割技術 (進階)</h3>
+                    <p class="text-slate-400 text-sm mb-4 flex-grow">針對光照不均勻或背景複雜環境的進階自適應分割與區域演算法。</p>
+                    <div id="detail-14" class="hidden mt-2 pt-4 border-t border-slate-700 text-slate-300 text-sm leading-relaxed mb-4">
+                        當單一全局閾值無法滿足需求時，必須引入自適應閾值 (Adaptive Thresholding) 根據局部區塊像素平均起動態調整；或是使用區域生長法 (Region Growing) 與分水嶺演算法 (Watershed) 解決相鄰物件沾黏、交疊的分割難題。
+                    </div>
+                    <button onclick="toggleDetail('detail-14', this)" class="mt-auto text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center transition-colors w-fit">
+                        <span class="toggle-text">展開詳細說明</span>
+                        <svg class="toggle-icon w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="summary" class="py-24 bg-slate-900 border-y border-slate-800 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center">
+                <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase bg-emerald-900/30 border border-emerald-800 px-3 py-1 rounded-full mb-4 inline-block">Capstone Final Project</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">基於機器視覺與深度學習之<br>PCB 缺孔 (Missing Hole) 瑕疵檢測系統</h2>
+                <p class="text-slate-400 max-w-3xl mx-auto">整合傳統影像處理技術與深度學習物件偵測模型，建立自動化檢測系統，提升辨識準確度與執行效率。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-xl col-span-1 md:col-span-2 lg:col-span-1 tech-border-glow">
+                    <span class="feature-chip text-red-400 border-red-800 bg-red-900/20 mb-4">01. 核心目標</span>
+                    <h3 class="text-xl font-bold text-white mb-2">致命瑕疵：缺孔鎖定</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        系統專注於辨識影像中應有鑽孔但未鑽穿、漏鑽或被異物堵塞之區域。缺孔會導致上下層電路無法導通或電子零件無法正確插件，若未攔截將造成電路板報廢。
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow">
+                    <span class="feature-chip text-amber-400 border-amber-800 bg-amber-900/20 mb-4">02. 取像模組設計</span>
+                    <h3 class="text-xl font-bold text-white mb-2">克服反光與透視誤差</h3>
+                    <ul class="text-slate-400 text-sm space-y-2">
+                        <li>• <b>鏡面反射處理</b>：裸露的銅箔或焊盤極易產生強烈高光干擾，掩蓋微小孔洞邊緣。</li>
+                        <li>• <b>遠心鏡頭 (Telecentric)</b>：鑽孔微小密集，需消除視差，確保孔洞呈現完美的正投影幾何特徵。</li>
+                        <li>• <b>光源特徵</b>：輔以背光源/同軸光，使正常通孔與顯露底層 FR-4 之缺孔產生顯著的灰階差異。</li>
                     </ul>
                 </div>
-                <div class="lg:w-1/2 w-full">
-                    <div class="bg-slate-900 rounded-2xl p-2 border border-slate-700 shadow-2xl relative">
-                        <div class="absolute top-4 left-4 flex space-x-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+
+                <div class="glass-card p-6 rounded-xl tech-border-glow">
+                    <span class="feature-chip text-cyan-400 border-cyan-800 bg-cyan-900/20 mb-4">03. 影像前處理</span>
+                    <h3 class="text-xl font-bold text-white mb-2">降噪與特徵強化機制</h3>
+                    <ul class="text-slate-400 text-sm space-y-2">
+                        <li>• <b>灰階轉換</b>：消除防焊漆顏色的變數。</li>
+                        <li>• <b>CLAHE</b>：自適應直方圖均衡化，有效凸顯金屬銅箔與缺孔背景之間的邊界，避免過曝。</li>
+                        <li>• <b>濾波與邊緣增強</b>：採用高斯/中值濾波消除感測器雜訊；利用 Laplacian/Sobel 算子強化邊緣。</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl md:col-span-2 lg:col-span-2 tech-border-glow">
+                    <span class="feature-chip text-indigo-400 border-indigo-800 bg-indigo-900/20 mb-4">04. 訓練模型架構</span>
+                    <h3 class="text-xl font-bold text-white mb-2">YOLOv8 端到端空間迴歸預測</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+                        <div>
+                            <p class="text-slate-300 text-sm font-semibold">深層骨幹與特徵融合</p>
+                            <p class="text-slate-400 text-xs mt-1">使用 CSPDarknet 提取深層紋理細節以區分漏鑽。透過頸部網路 (PANet/FPN) 跨層級特徵融合，確保對不同尺寸的孔洞具備高偵測率。</p>
                         </div>
-                        <div class="mt-8 bg-slate-800 rounded-xl aspect-video flex items-center justify-center flex-col border border-dashed border-slate-600">
-                            <svg class="w-16 h-16 text-slate-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            <p class="text-slate-400 text-sm">請將你的 YOLOv8 檢測結果圖、架構圖替換至此處</p>
+                        <div>
+                            <p class="text-slate-300 text-sm font-semibold">解耦檢測與損失優化</p>
+                            <p class="text-slate-400 text-xs mt-1">採用解耦檢測頭分離定位與分類任務，提升定位精準度。客製化損失函數針對召回率 (Recall) 優化，確保所有真正瑕疵被成功定位。</p>
                         </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl md:col-span-1 lg:col-span-1 tech-border-glow">
+                    <span class="feature-chip text-emerald-400 border-emerald-800 bg-emerald-900/20 mb-4">05. 模型評估指標</span>
+                    <h3 class="text-xl font-bold text-white mb-2">效能量化分析</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mt-2">
+                        針對缺孔此類致命瑕疵，系統評估重點檢視<b>「召回率 (Recall)」</b>，以確保達到最低的漏檢率。同時參考<b>「平均精度均值 (mAP)」</b>來評估系統整體檢測穩定性。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="slides" class="py-24 max-w-7xl mx-auto px-4">
+        <div class="mb-12 text-center">
+            <h2 class="text-3xl font-bold tracking-tight mb-4">🖥️ 專案簡報展示</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">點擊下方控制按鈕或大綱進行投影片切換，瀏覽專題製作成果。</p>
+        </div>
+
+        <div class="w-full bg-[#111827] rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
+            <div class="bg-slate-800 px-4 py-3 flex items-center justify-between border-b border-slate-700">
+                <div class="flex space-x-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <div class="text-xs text-slate-400 font-mono tracking-wider">PROJECT_PRESENTATION_FINAL.ppsx</div>
+                <div class="text-xs bg-slate-700 px-2 py-0.5 rounded text-blue-400 font-bold" id="slide-number-tag">Slide 1 / 22</div>
+            </div>
+
+            <div class="p-4 md:p-8 flex flex-col justify-between bg-gradient-to-br from-slate-900 to-slate-950 relative min-h-[400px]">
+                
+                <div id="slide-1" class="slide-element block w-full flex justify-center items-center">
+                    <img src="1.jpg" alt="簡報第1頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-2" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="2.jpg" alt="簡報第2頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-3" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="3.jpg" alt="簡報第3頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-4" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="4.jpg" alt="簡報第4頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-5" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="5.jpg" alt="簡報第5頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-6" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="6.jpg" alt="簡報第6頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-7" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="7.jpg" alt="簡報第7頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-8" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="8.jpg" alt="簡報第8頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-9" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="9.jpg" alt="簡報第9頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-10" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="10.jpg" alt="簡報第10頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-11" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="11.jpg" alt="簡報第11頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-12" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="12.jpg" alt="簡報第12頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-13" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="13.jpg" alt="簡報第13頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-14" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="14.jpg" alt="簡報第14頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-15" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="15.jpg" alt="簡報第15頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-16" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="16.jpg" alt="簡報第16頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-17" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="17.jpg" alt="簡報第17頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-18" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="18.jpg" alt="簡報第18頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-19" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="19.jpg" alt="簡報第19頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-20" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="20.jpg" alt="簡報第20頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-21" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="21.jpg" alt="簡報第21頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+                <div id="slide-22" class="slide-element hidden w-full flex justify-center items-center">
+                    <img src="22.jpg" alt="簡報第22頁" class="max-w-full max-h-[60vh] object-contain rounded shadow-lg">
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-slate-800 flex flex-col items-center justify-between gap-4">
+                    <div class="flex space-x-4 w-full justify-between sm:justify-center">
+                        <button onclick="navigateSlide(-1)" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-6 text-sm rounded transition-all shadow-md">
+                            上一頁
+                        </button>
+                        <button onclick="navigateSlide(1)" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 text-sm rounded transition-all shadow-md">
+                            下一頁
+                        </button>
+                    </div>
+                    
+                    <div class="hidden md:flex flex-wrap justify-center gap-1.5 text-xs mt-2 w-full max-w-2xl mx-auto">
+                        <span onclick="setSlide(1)" id="dot-1" class="slide-dot cursor-pointer px-2.5 py-1 rounded bg-blue-600 text-white font-medium">1</span>
+                        <span onclick="setSlide(2)" id="dot-2" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">2</span>
+                        <span onclick="setSlide(3)" id="dot-3" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">3</span>
+                        <span onclick="setSlide(4)" id="dot-4" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">4</span>
+                        <span onclick="setSlide(5)" id="dot-5" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">5</span>
+                        <span onclick="setSlide(6)" id="dot-6" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">6</span>
+                        <span onclick="setSlide(7)" id="dot-7" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">7</span>
+                        <span onclick="setSlide(8)" id="dot-8" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">8</span>
+                        <span onclick="setSlide(9)" id="dot-9" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">9</span>
+                        <span onclick="setSlide(10)" id="dot-10" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">10</span>
+                        <span onclick="setSlide(11)" id="dot-11" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">11</span>
+                        <span onclick="setSlide(12)" id="dot-12" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">12</span>
+                        <span onclick="setSlide(13)" id="dot-13" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">13</span>
+                        <span onclick="setSlide(14)" id="dot-14" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">14</span>
+                        <span onclick="setSlide(15)" id="dot-15" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">15</span>
+                        <span onclick="setSlide(16)" id="dot-16" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">16</span>
+                        <span onclick="setSlide(17)" id="dot-17" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">17</span>
+                        <span onclick="setSlide(18)" id="dot-18" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">18</span>
+                        <span onclick="setSlide(19)" id="dot-19" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">19</span>
+                        <span onclick="setSlide(20)" id="dot-20" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">20</span>
+                        <span onclick="setSlide(21)" id="dot-21" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">21</span>
+                        <span onclick="setSlide(22)" id="dot-22" class="slide-dot cursor-pointer px-2.5 py-1 rounded text-slate-400 hover:bg-slate-800">22</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="bg-slate-900 text-center py-8 text-slate-500 text-sm border-t border-slate-800">
-        <p>© 2026 機器視覺與深度學習專題展示. Built with AI.</p>
+    <footer class="bg-[#070c19] text-center py-10 text-slate-500 text-xs border-t border-slate-900 tracking-wider">
+        <p class="mb-2">© 2026 機器視覺檢測與深度學習專題展示網頁. All Rights Reserved.</p>
+        <p>網頁前端架構：Tailwind CSS / 內容核心：PCB 缺孔瑕疵檢測專題</p>
     </footer>
 
+    <script>
+        // 1. 大分類頁籤切換功能 (筆記區塊)
+        function switchNoteTab(tabId) {
+            document.querySelectorAll('.note-tab-content').forEach(content => {
+                content.classList.replace('block', 'hidden');
+            });
+            document.getElementById(tabId).classList.replace('hidden', 'block');
+
+            document.querySelectorAll('.note-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-900/30');
+                btn.classList.add('bg-slate-800', 'text-slate-400', 'hover:text-white', 'border-transparent', 'hover:border-slate-600');
+            });
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-slate-800', 'text-slate-400', 'hover:text-white', 'border-transparent', 'hover:border-slate-600');
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-900/30');
+        }
+
+        // 2. 卡片內部「展開詳細內容」切換功能
+        function toggleDetail(detailId, buttonElement) {
+            const detailContainer = document.getElementById(detailId);
+            const isHidden = detailContainer.classList.contains('hidden');
+            const toggleText = buttonElement.querySelector('.toggle-text');
+            const toggleIcon = buttonElement.querySelector('.toggle-icon');
+
+            if (isHidden) {
+                detailContainer.classList.remove('hidden');
+                toggleText.innerText = '收起詳細說明';
+                toggleIcon.classList.add('rotate-180');
+            } else {
+                detailContainer.classList.add('hidden');
+                toggleText.innerText = '展開詳細說明';
+                toggleIcon.classList.remove('rotate-180');
+            }
+        }
+
+        // 3. 簡報播放器換頁控制邏輯 (PPT Visualizer)
+        let currentSlide = 1;
+        const totalSlides = 22; // 更新為 22 頁
+
+        function updateSlideUI() {
+            document.querySelectorAll('.slide-element').forEach(slide => {
+                slide.classList.replace('block', 'hidden');
+            });
+            document.getElementById(`slide-${currentSlide}`).classList.replace('hidden', 'block');
+            document.getElementById('slide-number-tag').innerText = `Slide ${currentSlide} / ${totalSlides}`;
+            
+            document.querySelectorAll('.slide-dot').forEach(dot => {
+                dot.classList.remove('bg-blue-600', 'text-white');
+                dot.classList.add('text-slate-400', 'hover:bg-slate-800');
+            });
+            const activeDot = document.getElementById(`dot-${currentSlide}`);
+            if(activeDot) {
+                activeDot.classList.remove('text-slate-400', 'hover:bg-slate-800');
+                activeDot.classList.add('bg-blue-600', 'text-white');
+            }
+        }
+
+        function navigateSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 1) currentSlide = totalSlides;
+            if (currentSlide > totalSlides) currentSlide = 1;
+            updateSlideUI();
+        }
+
+        function setSlide(slideNum) {
+            currentSlide = slideNum;
+            updateSlideUI();
+        }
+    </script>
 </body>
 </html>
